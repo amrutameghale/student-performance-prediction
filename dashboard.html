@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="top-row">
+    <div>
+        <h1>Welcome, {{ user.username }}!</h1>
+        <p class="muted">Student Performance Prediction Dashboard</p>
+    </div>
+    <a class="btn" href="{% url 'predict' %}">New Prediction</a>
+</div>
+
+<div class="card">
+    <h2>Recent Predictions</h2>
+    {% if predictions %}
+    <div class="table-wrap">
+    <table>
+        <tr>
+            <th>Date</th><th>Hours</th><th>Previous Score</th><th>Attendance</th><th>Predicted Score</th>
+        </tr>
+        {% for p in predictions %}
+        <tr>
+            <td>{{ p.created_at|date:"d M Y, H:i" }}</td>
+            <td>{{ p.hours_studied }}</td>
+            <td>{{ p.previous_score }}</td>
+            <td>{{ p.attendance }}%</td>
+            <td><strong>{{ p.predicted_score|floatformat:2 }}</strong></td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+    {% else %}
+        <p>No predictions yet. Click <b>New Prediction</b> to start.</p>
+    {% endif %}
+</div>
+{% endblock %}

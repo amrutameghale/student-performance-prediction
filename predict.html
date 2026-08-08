@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Predict Performance{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Predict Student Performance</h1>
+    <p class="muted">Enter student details and click Predict.</p>
+    <form method="post" class="prediction-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Predict Final Score</button>
+    </form>
+
+    {% if result is not None %}
+    <div class="result">
+        <span>Predicted Final Score</span>
+        <strong>{{ result|floatformat:2 }} / 100</strong>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

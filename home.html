@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Home | Student Performance Prediction{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Student Performance Prediction System</h1>
+    <p>Predict a student's final performance using study hours, previous score, attendance and other academic factors.</p>
+    <div class="actions">
+        <a class="btn" href="{% url 'login' %}">Login</a>
+        <a class="btn secondary" href="{% url 'register' %}">Create Account</a>
+    </div>
+</section>
+{% endblock %}
